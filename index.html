@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CZOR | Access</title>
+<meta name="viewport" content="width=device-width">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#050810;
+  font-family:Poppins,Arial;
+  color:#fff;
+}
+.card{
+  width:380px;
+  padding:30px;
+  border-radius:20px;
+  background:rgba(10,15,40,.7);
+  box-shadow:0 0 40px #4f7cff;
+  animation:pulse 3s infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 30px #4f7cff}
+  50%{box-shadow:0 0 60px #6df1ff}
+}
+h2{text-align:center}
+input{
+  width:100%;
+  padding:14px;
+  margin:12px 0;
+  border:none;
+  border-radius:12px;
+  background:#060b20;
+  color:#fff;
+}
+button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(135deg,#4f7cff,#6df1ff);
+  font-weight:700;
+}
+.toggle{text-align:center;margin-top:12px;color:#aaa;cursor:pointer}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2 id="title">CZOR LOGIN</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="submit()">ENTER</button>
+  <div class="toggle" onclick="toggle()">Create account</div>
+</div>
+
+<script>
+let mode="login";
+
+function toggle(){
+  mode = mode==="login"?"signup":"login";
+  title.innerText = mode==="login"?"CZOR LOGIN":"CREATE ACCOUNT";
+}
+
+function submit(){
+  let users = JSON.parse(localStorage.getItem("czor_users")||"{}");
+  let e=email.value.trim(), p=password.value.trim();
+  if(!e||!p) return alert("Fill all");
+
+  if(mode==="signup"){
+    if(users[e]) return alert("User exists");
+    users[e]={balance:0,numbers:[]};
+    users[e].password=p;
+    localStorage.setItem("czor_users",JSON.stringify(users));
+    alert("Account created");
+    toggle();
+  }else{
+    if(!users[e]||users[e].password!==p) return alert("Wrong login");
+    localStorage.setItem("czor_user",e);
+    location.href="dashboard.html";
+  }
+}
+</script>
+
+</body>
+</html>
